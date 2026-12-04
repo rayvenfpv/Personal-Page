@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayven FPV</title>
+<meta name="description" content="Bio, photos and socials of Rayven FPV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--ink:#10131a;--muted:#59627a;--line:#dde1ee;--card:#fff;--accent:#5b3df5;--s1:#cfe5ff;--s2:#f6f7fb;--cl:#ffffffcc}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1117;--ink:#f1f3fa;--muted:#9aa3bb;--line:#262b3a;--card:#171a24;--accent:#9d8bff;--s1:#080c1a;--s2:#141a2e;--cl:#8aa0ff14}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,.logo{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+
+/* minimal sky background: soft clouds + a dashed flight path with a tiny drone */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--s1),var(--s2) 78%)}
+.cloud{position:absolute;left:-40vw;width:30vw;height:7vw;border-radius:50%;background:var(--cl);filter:blur(28px);animation:drift 100s linear infinite}
+.cloud:nth-of-type(1){top:14vh}
+.cloud:nth-of-type(2){top:46vh;width:38vw;animation-duration:140s;animation-delay:-55s}
+.cloud:nth-of-type(3){top:74vh;animation-duration:120s;animation-delay:-85s}
+@keyframes drift{to{transform:translateX(180vw)}}
+.fp{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
+.fp #fpath{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 11;stroke-linecap:round;opacity:.45}
+.fp .dr{opacity:.3}
+
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-weight:800;font-size:1.25rem;text-decoration:none}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+nav a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;min-height:calc(100vh - 68px);padding:32px 0 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:.85rem;color:var(--muted)}
+.pill b{width:8px;height:8px;border-radius:50%;background:#2fd37a;box-shadow:0 0 0 0 #2fd37a88;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #2fd37a00}}
+h1{font-weight:800;font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1;margin:20px 0}
+.rot{display:inline-block;color:var(--accent);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(.25em)}
+.hero p.sub{color:var(--muted);max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:13px 22px;border-radius:999px;font-weight:500;font-size:.95rem;text-decoration:none;border:1.5px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.p:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.ph{background:linear-gradient(135deg,var(--line),var(--card));border-radius:24px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-photo{perspective:900px}
+.hero-photo .ph{aspect-ratio:4/5;transition:transform .15s;box-shadow:0 30px 60px -20px #1a1a4a55;transform-style:preserve-3d}
+
+/* entrance */
+.hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+
+section{padding:88px 0}
+h2{font-size:clamp(2rem,4.5vw,3rem);line-height:1.05;margin-bottom:14px}
+.lead{color:var(--muted);max-width:50ch;margin-bottom:36px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+.about p+p{margin-top:16px}
+.facts{list-style:none;padding:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px 24px;align-self:start}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:0}
+.facts span:first-child{color:var(--muted)}
+
+.gallery{columns:3 260px;column-gap:16px}
+.gallery button{all:unset;display:block;width:100%;margin-bottom:16px;break-inside:avoid;cursor:zoom-in}
+.gallery .ph{min-height:180px;position:relative}
+.gallery .tall{aspect-ratio:3/4}.gallery .wide{aspect-ratio:4/3}.gallery .sq{aspect-ratio:1}
+.gallery img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gallery button:hover img{transform:scale(1.07)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+.socials{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.soc{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:20px;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.soc:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 30px -14px var(--accent)}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}
+.ico i{width:22px;height:22px;background:var(--ink);-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat;transition:background .25s}
+.soc:hover .ico i{background:var(--accent)}
+.soc strong{display:block;font-weight:500;line-height:1.2}
+.soc small{color:var(--muted);font-size:.85rem}
+
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 26px 28px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.gcard:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 30px -14px var(--accent)}
+.gcard.next{border-style:dashed;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.tag{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--muted);margin-bottom:16px}
+.gcard.next .tag{color:var(--accent);border-color:var(--accent)}
+.gcard h3{font:800 1.35rem/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin-bottom:8px}
+.gcard p{color:var(--muted);font-size:.95rem}
+
+.videos{columns:300px;column-gap:16px}
+.vid{position:relative;width:100%;margin:0 0 16px;break-inside:avoid;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.vid.v{aspect-ratio:9/16}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.empty{display:grid;place-items:center;border-style:dashed;color:var(--muted);text-align:center;padding:24px;font-size:.95rem}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* lightbox */
+dialog{border:0;background:none;padding:0;max-width:94vw;max-height:92vh;overflow:visible}
+dialog::backdrop{background:#000d;backdrop-filter:blur(6px)}
+dialog img{max-width:94vw;max-height:88vh;border-radius:16px;display:block}
+dialog button{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#000;font-size:1.3rem;cursor:pointer}
+
+@media(max-width:780px){.hero,.about{grid-template-columns:1fr;gap:36px}.hero{min-height:0}.hero-photo{order:-1}.hero-photo .ph{aspect-ratio:4/3}header .wrap{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:2px}nav{flex:1 0 100%;justify-content:space-between;align-items:center;gap:8px}nav a{font-size:.8rem}section{padding:64px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px}
+.lang button{all:unset;cursor:pointer;padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:500;color:var(--muted);transition:background .2s,color .2s}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--accent)}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="cloud"></div><div class="cloud"></div><div class="cloud"></div>
+  <svg class="fp" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <path id="fpath" d="M-80 800 C 260 690, 480 850, 800 770 S 1200 660, 1520 720"/>
+    <g class="dr" fill="currentColor" stroke="none">
+      <g transform="scale(.6)">
+        <g id="wing"><path transform="rotate(-20 6 -4)" d="M8 -4C13 -22 13 -44 0 -64L-3 -50L-6 -62L-8 -48L-12 -57L-13 -44L-18 -50C-21 -34 -21 -18 -16 -4Z"/></g>
+        <use href="#wing" transform="scale(1,-1)"/>
+        <path d="M-43 0L-34 -6.5L-14 -4.2C-6 -6 6 -6 13 -5C17 -6.5 22 -6 24 -4.2C29 -5.4 34 -3 38 1.5L24 3.6C22 5 18 6 14 5C6 6 -6 6 -14 4.2L-34 6.5Z"/>
+      </g>
+      <animateMotion dur="22s" repeatCount="indefinite" rotate="auto"><mpath href="#fpath"/></animateMotion>
+    </g>
+  </svg>
+</div>
+
+<header><div class="wrap">
+  <a class="logo" href="#">Rayven FPV</a>
+  <nav><a href="#about" data-t="k0">About</a><a href="#gear" data-t="k23">Gear</a><a href="#photos" data-t="k1">Photos</a><a href="#videos" data-t="k39">Videos</a><a href="#socials" data-t="k2">Socials</a><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="pt" aria-pressed="false">PT</button></div></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="pill"><b></b><span data-t="k3">Based in Lisbon, Portugal</span></span>
+      <h1><span data-t="k4">Hi, I'm Rayven FPV. Here you'll find </span> <span class="rot" id="rot">photography</span></h1>
+      <p class="sub" data-t="k5">Everyone starts somewhere.. This page follows the journey from beginner to wherever the skies take me.</p>
+      <div class="btns">
+        <a class="btn p" href="#photos" data-t="k6">See my photos</a>
+        <a class="btn" href="#socials" data-t="k7">Follow me</a>
+      </div>
+    </div>
+    <div class="hero-photo"><div class="ph" id="tilt"><img src="images/hero.jpg" alt="Portrait of Rayven FPV" onerror="this.remove()"></div></div>
+  </div>
+
+  <section id="about">
+    <div class="about reveal">
+      <div>
+        <h2 data-t="k8">About me</h2>
+        <p data-t="k9">Hi, I'm Rayven, an FPV pilot from Portugal 🇵🇹. I'm just starting out, flying analog whoops and learning something new on every flight. </p>
+        <p data-t="k10">What draws me to FPV is the feeling of being inside the drone: you see the world from the sky, and every flight is a small challenge.</p>
+      </div>
+      <ul class="facts">
+        <li><span data-t="k11">Lives in</span><span data-t="k12">Lisbon</span></li>
+        <li><span data-t="k13">Does</span><span data-t="k14">Cyberthings</span></li>
+        <li><span data-t="k15">Into</span><span data-t="k16">FPV, Filming, Editing</span></li>
+        <li><span data-t="k17">Languages</span><span data-t="k18">Portuguese, English</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="gear">
+    <div class="reveal">
+      <h2 data-t="k24">My setup &amp; gear</h2>
+      <p class="lead" data-t="k25">What I fly with right now, and what's coming next.</p>
+    </div>
+    <div class="gear">
+      <article class="gcard reveal"><span class="tag" data-t="k26">Drone</span><h3>Air65 Champion II</h3><p data-t="k27">Compact 65mm analog whoop, lighter and faster than the Racing version, and the OP 65mm whoop I own.</p></article>
+      <article class="gcard reveal"><span class="tag" data-t="k28">Drone</span><h3>Air65 Racing II</h3><p data-t="k29">Compact 65mm analog whoop, great for tight spaces and practice. My go-to for daily practice..</p></article>
+      <article class="gcard next reveal"><span class="tag" data-t="k36">Next up</span><h3 data-t="k37">OddityRC Mage Pro + DJI Osmo Action 4</h3><p data-t="k38">A 3" cinewhoop carrying an action camera for smooth, cinematic footage.</p></article>
+      <article class="gcard reveal"><span class="tag" data-t="k30">Goggles</span><h3>Skyzone 04X Pro</h3><p data-t="k31">Analog FPV goggles. My window into every flight.</p></article>
+      <article class="gcard reveal"><span class="tag" data-t="k43">Radio</span><h3>RadioMaster Pocket</h3><p data-t="k44">Small, light and easy to set up. A great ELRS radio to learn on.</p></article>
+      <article class="gcard reveal"><span class="tag" data-t="k32">Antennas</span><h3>Foxeer Micro Lollipop 15cm SMA 90° 5.8Ghz RHCP / 2X TrueRC STUBBY Singularity SMA RHCP RED / TrueRC X-AIR 5.8 MK II RHCP SMA</h3><p data-t="k33">My 5.8GHz RHCP antenna set for a clean video link in different situations. </p></article>
+       <article class="gcard reveal"><span class="tag" data-t="k34">Gear</span><h3>ETHIX Mini Chesty</h3><p data-t="k35">Everything I need at the field in one small bag: props, batteries, tools and a spot for the goggle battery.</p></article>
+      
+      <!-- copy a card above to add more gear (radio, batteries, camera, editing PC...) -->
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="reveal">
+      <h2 data-t="k19">Photos</h2>
+      <p class="lead" data-t="k20">A few moments from my journey. Tap any photo to see it bigger.</p>
+    </div>
+    <div class="gallery">
+      <button class="reveal"><div class="ph tall"><img src="images/air 65 II champ3.jpg" alt="Photo 1" loading="lazy" onerror="this.remove()"></div></button>
+      <button class="reveal"><div class="ph wide"><img src="images/air 65 II race.jpg" alt="Photo 2" loading="lazy" onerror="this.remove()"></div></button>
+      <button class="reveal"><div class="ph sq"><img src="images/case1.jpg" alt="Photo 3" loading="lazy" onerror="this.remove()"></div></button>
+      <button class="reveal"><div class="ph wide"><img src="images/cases.jpg" alt="Photo 4" loading="lazy" onerror="this.remove()"></div></button>
+      <button class="reveal"><div class="ph tall"><img src="images/foto5.jpg" alt="Photo 5" loading="lazy" onerror="this.remove()"></div></button>
+      <button class="reveal"><div class="ph sq"><img src="images/foto6.jpg" alt="Photo 6" loading="lazy" onerror="this.remove()"></div></button>
+    </div>
+  </section>
+
+ <section id="videos">
+  <div class="reveal">
+    <h2 data-t="k40">Videos</h2>
+    <p class="lead" data-t="k41">Flights, edits and experiments. Press play.</p>
+  </div>
+  <div class="videos">
+
+    <!-- HOW TO ADD A VIDEO: copy one block, paste it below the last video and replace the ID.
+         Horizontal video: class="vid reveal"
+         Short / Reel / TikTok (vertical): class="vid v reveal"
+         YouTube and Shorts both use: https://www.youtube.com/embed/VIDEO_ID
+         Instagram Reel: https://www.instagram.com/reel/REEL_CODE/embed
+         TikTok: https://www.tiktok.com/embed/v2/VIDEO_ID
+         Vimeo: https://player.vimeo.com/video/VIDEO_ID -->
+
+    <div class="vid reveal">
+      <iframe src="https://www.youtube.com/embed/eJ1X0UhczaA"
+        title="My First Month Flying FPV" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+
+    <div class="vid reveal">
+      <iframe src="https://www.youtube.com/embed/EL2Mwg7JOMs"
+        title="Rayven FPV flight" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+
+    <div class="vid v reveal">
+      <iframe src="https://www.youtube.com/embed/kRFK-N5LtOo"
+        title="Rayven FPV Short" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+
+    <div class="vid v reveal">
+      <iframe src="https://www.youtube.com/embed/c11BSrRKXqg"
+        title="Rayven FPV Short" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+  <section id="socials">
+    <div class="reveal">
+      <h2 data-t="k21">Find me online</h2>
+      <p class="lead" data-t="k22">Say hi, follow along, or send me a message.</p>
+    </div>
+    <div class="socials reveal">
+      <a class="soc" href="https://instagram.com/rayvenfpv"><span class="ico"><i style="--u:url(https://cdn.simpleicons.org/instagram)"></i></span><span><strong>Instagram</strong><small>@rayvenfpv</small></span></a>
+      <a class="soc" href="https://tiktok.com/@rayven.fpv"><span class="ico"><i style="--u:url(https://cdn.simpleicons.org/tiktok)"></i></span><span><strong>TikTok</strong><small>@rayven.fpv</small></span></a>
+      <a class="soc" href="https://youtube.com/@RayvenFPV"><span class="ico"><i style="--u:url(https://cdn.simpleicons.org/youtube)"></i></span><span><strong>YouTube</strong><small>@RayvenFPV</small></span></a>
+      <!--<a class="soc" href="https://x.com/yourhandle"><span class="ico"><i style="--u:url(https://cdn.simpleicons.org/x)"></i></span><span><strong>X</strong><small>@yourhandle</small></span></a>-->
+      <!--<a class="soc" href="https://github.com/yourhandle"><span class="ico"><i style="--u:url(https://cdn.simpleicons.org/github)"></i></span><span><strong>GitHub</strong><small>yourhandle</small></span></a>-->
+      <a class="soc" href="mailto:rayvenfpv@gmail.com"><span class="ico"><i style="--u:url(https://cdn.simpleicons.org/gmail)"></i></span><span><strong>Email</strong><small>rayvenfpv@gmail.com</small></span></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2027 Rayven FPV</div></footer>
+
+<dialog id="lb"><button aria-label="Close">×</button><img alt=""></dialog>
+
+<script>
+// 1. rotating word in the headline: edit the list
+let words=["flights","mistakes","experiments","and everything I learn along the way"],rot=document.getElementById("rot");
+let w=0;setInterval(()=>{rot.classList.add("out");setTimeout(()=>{w=(w+1)%words.length;rot.textContent=words[w];rot.classList.remove("out")},350)},2600);
+
+// 2. scroll reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+"ms";io.observe(el)});
+
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const d=document.querySelector('.fp .dr');if(d)d.remove()}
+
+// 3. hero photo tilts with the mouse
+const t=document.getElementById("tilt");
+if(matchMedia("(hover:hover)").matches){
+  t.parentElement.addEventListener("mousemove",e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+  t.parentElement.addEventListener("mouseleave",()=>t.style.transform="");
+}
+
+// 4. lightbox
+const lb=document.getElementById("lb"),lbi=lb.querySelector("img");
+document.querySelectorAll(".gallery button").forEach(b=>b.addEventListener("click",()=>{const i=b.querySelector("img");if(!i)return;lbi.src=i.src;lbi.alt=i.alt;lb.showModal()}));
+lb.addEventListener("click",()=>lb.close());
+
+// ---- language switch (EN / PT-PT) ----
+const D={"k0": "Sobre mim", "k1": "Fotos", "k2": "Redes Sociais", "k3": "Em Lisboa, Portugal", "k4": "Olá, eu sou Rayven FPV. Aqui irás encontrar", "k5": "Todos começamos por algum lado.. Esta página acompanha a minha jornada desde o 0 até onde o céu me levar.", "k6": "Ver as minhas fotos", "k7": "Segue-me", "k8": "Sobre mim", "k9": "Olá, sou o Rayven, piloto de FPV em Portugal 🇵🇹. Estou a começar, a voar whoops analógicos e a aprender algo novo em cada voo.", "k10": "O que me atrai no FPV é a sensação de estar dentro do drone: vês o mundo a partir do céu e cada voo é um pequeno desafio.", "k11": "Vivo em", "k12": "Lisboa", "k13": "Faço", "k14": "Cibercenas", "k15": "Gosto de", "k16": "FPV, Filmagens, Edição", "k17": "Línguas", "k18": "Português, Inglês", "k19": "Fotos", "k20": "Alguns momentos da minha jornada.", "k21": "Encontra-me online", "k22": "Diz olá, segue-me ou manda-me uma mensagem.", "k23": "Equipamento", "k24": "O meu setup e equipamento", "k25": "Com o que voo agora e o que vem a seguir.", "k26": "Drone", "k27": "Whoop analógico compacto de 65mm, mais leve e mais rápido do que a versão Racing, e o whoop de 65mm mais incrível que tenho.", "k28": "Drone", "k29": "Whoop analógico compacto de 65mm, ótimo para espaços apertados e treino. O meu preferido para o treino diário.", "k30": "Óculos", "k31": "Óculos FPV analógicos. A minha janela para cada voo.", "k32": "Antenas", "k33": "O meu conjunto de antenas RHCP de 5.8GHz para um sinal de vídeo limpo em diferentes situações.", "k34": "Equipamento", "k35": "Tudo o que preciso no terreno numa mala pequena: hélices, baterias, ferramentas e um compartimento para a bateria dos óculos.", "k36": "A seguir", "k37": "OddityRC Mage Pro + DJI Osmo Action 4", "k38": "Um cinewhoop de 3\" com câmara de ação para imagens suaves e cinematográficas.", "k39": "Vídeos", "k40": "Vídeos", "k41": "Voos, edições e experiências. Carrega no play.", "k42": "O teu primeiro vídeo vem aqui", "k43": "Radio", "k44": "Pequeno, leve e fácil de configurar. Uma bom rádio ELRS para começar."};
+const PT={title:"Rayven FPV",desc:"Bio, fotos e redes sociais de Rayven FPV.",words:["voos", "erros", "experiências", "e tudo o que aprendi pelo caminho"]};
+const EN={title:document.title,desc:document.querySelector('meta[name=description]').content,words:words.slice()};
+function setLang(l){
+  document.documentElement.lang=l==='pt'?'pt-PT':'en';
+  document.querySelectorAll('[data-t]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=(l==='pt'&&D[el.dataset.t])?D[el.dataset.t]:el.dataset.en});
+  const P=l==='pt'?PT:EN;words=P.words;w=0;rot.textContent=words[0];
+  document.title=P.title;document.querySelector('meta[name=description]').content=P.desc;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+  document.querySelectorAll('a[href^="index.html"],a[href^="business.html"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').split('?')[0]+'?lang='+l));
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');
+const first=['en','pt'].includes(q)?q:['en','pt'].includes(saved)?saved:(navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en';
+setLang(first);
+</script>
+</body>
+</html>
