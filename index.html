@@ -159,13 +159,13 @@ dialog button{position:absolute;top:-14px;right:-14px;width:38px;height:38px;bor
     <div class="about reveal">
       <div>
         <h2 data-t="k8">About me</h2>
-        <p data-t="k9">Hi, I'm Rayven, an FPV pilot from Portugal 🇵🇹. I'm just starting out, flying analog whoops and learning something new on every flight. </p>
-        <p data-t="k10">What draws me to FPV is the feeling of being inside the drone: you see the world from the sky, and every flight is a small challenge.</p>
+        <p data-t="k9">Hi, I'm Rayven, an FPV pilot from Portugal 🇵🇹. I'm just starting out, flying analog whoops and learning something new on every session. </p>
+        <p data-t="k10">What draws me to FPV is the feeling of being inside the drone. You see the world from the skies, every flight is a small challenge and every crash a lesson.</p>
       </div>
       <ul class="facts">
         <li><span data-t="k11">Lives in</span><span data-t="k12">Lisbon</span></li>
         <li><span data-t="k13">Does</span><span data-t="k14">Cyberthings</span></li>
-        <li><span data-t="k15">Into</span><span data-t="k16">FPV, Filming, Editing</span></li>
+        <li><span data-t="k15">Into</span><span data-t="k16">FPV, Filming, Editing and Tech</span></li>
         <li><span data-t="k17">Languages</span><span data-t="k18">Portuguese, English</span></li>
       </ul>
     </div>
@@ -195,12 +195,13 @@ dialog button{position:absolute;top:-14px;right:-14px;width:38px;height:38px;bor
       <p class="lead" data-t="k20">A few moments from my journey. Tap any photo to see it bigger.</p>
     </div>
     <div class="gallery">
+      <button class="reveal"><div class="ph tall"><img src="images/hero2.jpg" alt="Photo 5" loading="lazy" onerror="this.remove()"></div></button>
+      <button class="reveal"><div class="ph tall"><img src="images/hero4.jpg" alt="Photo 7" loading="lazy" onerror="this.remove()"></div></button>
+      <button class="reveal"><div class="ph sq"><img src="images/hero3.jpg" alt="Photo 6" loading="lazy" onerror="this.remove()"></div></button>
       <button class="reveal"><div class="ph tall"><img src="images/air 65 II champ3.jpg" alt="Photo 1" loading="lazy" onerror="this.remove()"></div></button>
       <button class="reveal"><div class="ph wide"><img src="images/air 65 II race.jpg" alt="Photo 2" loading="lazy" onerror="this.remove()"></div></button>
       <button class="reveal"><div class="ph sq"><img src="images/case1.jpg" alt="Photo 3" loading="lazy" onerror="this.remove()"></div></button>
       <button class="reveal"><div class="ph wide"><img src="images/cases.jpg" alt="Photo 4" loading="lazy" onerror="this.remove()"></div></button>
-      <button class="reveal"><div class="ph tall"><img src="images/hero2.jpg" alt="Photo 5" loading="lazy" onerror="this.remove()"></div></button>
-      <button class="reveal"><div class="ph sq"><img src="images/hero3.jpg" alt="Photo 6" loading="lazy" onerror="this.remove()"></div></button>
     </div>
   </section>
 
@@ -296,7 +297,7 @@ document.querySelectorAll(".gallery button").forEach(b=>b.addEventListener("clic
 lb.addEventListener("click",()=>lb.close());
 
 // ---- language switch (EN / PT-PT) ----
-const D={"k0": "Sobre mim", "k1": "Fotos", "k2": "Redes Sociais", "k3": "Em Lisboa, Portugal", "k4": "Olá, eu sou Rayven FPV. Aqui irás encontrar", "k5": "Todos começamos por algum lado.. Esta página acompanha a minha jornada desde o 0 até onde o céu me levar.", "k6": "Ver as minhas fotos", "k7": "Segue-me", "k8": "Sobre mim", "k9": "Olá, sou o Rayven, piloto de FPV em Portugal 🇵🇹. Estou a começar, a voar whoops analógicos e a aprender algo novo em cada voo.", "k10": "O que me atrai no FPV é a sensação de estar dentro do drone: vês o mundo a partir do céu e cada voo é um pequeno desafio.", "k11": "Vivo em", "k12": "Lisboa", "k13": "Faço", "k14": "Cibercenas", "k15": "Gosto de", "k16": "FPV, Filmagens, Edição", "k17": "Línguas", "k18": "Português, Inglês", "k19": "Fotos", "k20": "Alguns momentos da minha jornada.", "k21": "Encontra-me online", "k22": "Diz olá, segue-me ou manda-me uma mensagem.", "k23": "Equipamento", "k24": "O meu setup e equipamento", "k25": "Com o que voo agora e o que vem a seguir.", "k26": "Drone", "k27": "Whoop analógico compacto de 65mm, mais leve e mais rápido do que a versão Racing, e o whoop de 65mm mais incrível que tenho.", "k28": "Drone", "k29": "Whoop analógico compacto de 65mm, ótimo para espaços apertados e treino. O meu preferido para o treino diário.", "k30": "Óculos", "k31": "Óculos FPV analógicos. A minha janela para cada voo.", "k32": "Antenas", "k33": "O meu conjunto de antenas RHCP de 5.8GHz para um sinal de vídeo limpo em diferentes situações.", "k34": "Equipamento", "k35": "Tudo o que preciso no terreno numa mala pequena: hélices, baterias, ferramentas e um compartimento para a bateria dos óculos.", "k36": "A seguir", "k37": "OddityRC Mage Pro + DJI Osmo Action 4", "k38": "Um cinewhoop de 3\" com câmara de ação para imagens suaves e cinematográficas.", "k39": "Vídeos", "k40": "Vídeos", "k41": "Voos, edições e experiências. Carrega no play.", "k42": "O teu primeiro vídeo vem aqui", "k43": "Radio", "k44": "Pequeno, leve e fácil de configurar. Uma bom rádio ELRS para começar."};
+const D={"k0": "Sobre mim", "k1": "Fotos", "k2": "Redes Sociais", "k3": "Em Lisboa, Portugal", "k4": "Olá, eu sou Rayven FPV. Aqui irás encontrar", "k5": "Todos começamos por algum lado.. Esta página acompanha a minha jornada desde o 0 até onde o céu me levar.", "k6": "Ver as minhas fotos", "k7": "Segue-me", "k8": "Sobre mim", "k9": "Olá, sou o Rayven, piloto de FPV em Portugal 🇵🇹. Estou a começar, a voar whoops analógicos e a aprender algo novo em cada voo.", "k10": "O que me atrai no FPV é a sensação de estar dentro do drone. Vêmos o mundo de cima, cada voo é um desafio e cada 'crash' uma lição.", "k11": "Vivo em", "k12": "Lisboa", "k13": "Faço", "k14": "Cibercenas", "k15": "Gosto de", "k16": "FPV, Edição e Tecnologia", "k17": "Línguas", "k18": "Português, Inglês", "k19": "Fotos", "k20": "Alguns momentos da minha jornada.", "k21": "Encontra-me online", "k22": "Diz olá, segue-me ou manda-me uma mensagem.", "k23": "Equipamento", "k24": "O meu setup e equipamento", "k25": "Com o que voo agora e o que vem a seguir.", "k26": "Drone", "k27": "Whoop analógico compacto de 65mm, mais leve e mais rápido do que a versão Racing, e o whoop de 65mm mais incrível que tenho.", "k28": "Drone", "k29": "Whoop analógico compacto de 65mm, ótimo para espaços apertados e treino. O meu preferido para o treino diário.", "k30": "Óculos", "k31": "Óculos FPV analógicos. A minha janela para cada voo.", "k32": "Antenas", "k33": "O meu conjunto de antenas RHCP de 5.8GHz para um sinal de vídeo limpo em diferentes situações.", "k34": "Equipamento", "k35": "Tudo o que preciso no terreno numa mala pequena: hélices, baterias, ferramentas e um compartimento para a bateria dos óculos.", "k36": "A seguir", "k37": "OddityRC Mage Pro + DJI Osmo Action 4", "k38": "Um cinewhoop de 3\" com câmara de ação para imagens suaves e cinematográficas.", "k39": "Vídeos", "k40": "Vídeos", "k41": "Voos, edições e experiências. Carrega no play.", "k42": "O teu primeiro vídeo vem aqui", "k43": "Radio", "k44": "Pequeno, leve e fácil de configurar. Uma bom rádio ELRS para começar."};
 const PT={title:"Rayven FPV",desc:"Bio, fotos e redes sociais de Rayven FPV.",words:["voos", "erros", "experiências", "e tudo o que aprendi pelo caminho"]};
 const EN={title:document.title,desc:document.querySelector('meta[name=description]').content,words:words.slice()};
 function setLang(l){
